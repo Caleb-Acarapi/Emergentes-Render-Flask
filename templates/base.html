@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Nexora Services — Tecnología que Transforma{% endblock %}</title>
+    <meta name="description" content="{% block description %}Consultoría tecnológica, ciberseguridad, cloud y desarrollo de software para empresas que buscan el siguiente nivel.{% endblock %}">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['"Syne"', 'sans-serif'],
+                        'body': ['"DM Sans"', 'sans-serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        'neon': '#00FFB2',
+                        'dark': {
+                            900: '#030712',
+                            800: '#0a0f1e',
+                            700: '#0f172a',
+                            600: '#1e293b',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'glow': 'glow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        glow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(0,255,178,0.3)' },
+                            '50%': { boxShadow: '0 0 40px rgba(0,255,178,0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * { font-family: 'DM Sans', sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Syne', sans-serif; }
+
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #00FFB2; border-radius: 2px; }
+
+        /* Gradiente de fondo animado */
+        .bg-mesh {
+            background-color: #030712;
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(0, 255, 178, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
+        }
+
+        /* Línea de acento neon */
+        .neon-line { border-color: #00FFB2; }
+        .neon-text { color: #00FFB2; }
+        .neon-bg { background-color: #00FFB2; }
+        .neon-glow { text-shadow: 0 0 30px rgba(0, 255, 178, 0.5); }
+
+        /* Tarjeta con borde sutil */
+        .card-glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+        .card-glass:hover {
+            border-color: rgba(0, 255, 178, 0.3);
+            box-shadow: 0 0 30px rgba(0, 255, 178, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Botón principal */
+        .btn-primary {
+            background: #00FFB2;
+            color: #030712;
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            background: #00e6a0;
+            box-shadow: 0 0 25px rgba(0, 255, 178, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Botón secundario */
+        .btn-outline {
+            border: 1px solid rgba(0, 255, 178, 0.4);
+            color: #00FFB2;
+            font-family: 'Syne', sans-serif;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .btn-outline:hover {
+            border-color: #00FFB2;
+            background: rgba(0, 255, 178, 0.08);
+        }
+
+        /* Navbar activo */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1px;
+            background: #00FFB2;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after { width: 100%; }
+
+        /* Input focus */
+        .input-field {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            border-color: #00FFB2;
+            box-shadow: 0 0 0 2px rgba(0, 255, 178, 0.1);
+            outline: none;
+        }
+        .input-field::placeholder { color: rgba(148, 163, 184, 0.5); }
+
+        /* Separador decorativo */
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 178, 0.08);
+            border: 1px solid rgba(0, 255, 178, 0.2);
+            border-radius: 100px;
+            padding: 4px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #00FFB2;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Noise texture overlay */
+        .noise::after {
+            content: '';
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            z-index: 9999;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-mesh noise text-slate-200 min-h-screen">
+
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" 
+            style="background: rgba(3,7,18,0); backdrop-filter: blur(0px);">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="{{ url_for('index') }}" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded-lg neon-bg flex items-center justify-center text-dark-900 font-display font-800 text-sm group-hover:scale-110 transition-transform">N</div>
+                <span class="font-display font-700 text-lg tracking-tight">
+                    nexora<span class="neon-text">.</span>
+                </span>
+            </a>
+
+            <!-- Nav links desktop -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="{{ url_for('index') }}" class="nav-link text-sm text-slate-400 hover:text-white transition-colors {% if request.endpoint == 'index' %}active text-white{% endif %}">Inicio</a>
+                <a href="{{ url_for('servicios') }}" class="nav-link text-sm text-slate-400 hover:text-white transition-colors {% if request.endpoint == 'servicios' %}active text-white{% endif %}">Servicios</a>
+                <a href="{{ url_for('index') }}#equipo" class="nav-link text-sm text-slate-400 hover:text-white transition-colors">Equipo</a>
+                <a href="{{ url_for('contacto') }}" class="nav-link text-sm text-slate-400 hover:text-white transition-colors {% if request.endpoint == 'contacto' %}active text-white{% endif %}">Contacto</a>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex items-center gap-3">
+                <a href="{{ url_for('contacto') }}" class="btn-primary px-5 py-2.5 rounded-lg text-sm hidden md:inline-flex">
+                    Hablar con un experto →
+                </a>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-white/10 text-slate-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/05 px-6 py-4 space-y-3"
+             style="background: rgba(10,15,30,0.98);">
+            <a href="{{ url_for('index') }}" class="block text-sm text-slate-400 hover:text-white py-2">Inicio</a>
+            <a href="{{ url_for('servicios') }}" class="block text-sm text-slate-400 hover:text-white py-2">Servicios</a>
+            <a href="{{ url_for('index') }}#equipo" class="block text-sm text-slate-400 hover:text-white py-2">Equipo</a>
+            <a href="{{ url_for('contacto') }}" class="block text-sm text-slate-400 hover:text-white py-2">Contacto</a>
+            <a href="{{ url_for('contacto') }}" class="btn-primary px-5 py-2.5 rounded-lg text-sm inline-flex mt-2">Hablar con un experto →</a>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════ FLASH MESSAGES ═══════════════════════════ -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="fixed top-20 right-6 z-50 space-y-2 max-w-sm w-full">
+            {% for category, message in messages %}
+            <div class="flash-msg card-glass rounded-xl p-4 flex items-start gap-3 animate-slide-up
+                        {% if category == 'success' %}border-l-2 border-l-emerald-400{% else %}border-l-2 border-l-red-400{% endif %}">
+                <span class="text-lg flex-shrink-0">{% if category == 'success' %}✓{% else %}⚠{% endif %}</span>
+                <div>
+                    <p class="text-sm {% if category == 'success' %}text-emerald-300{% else %}text-red-300{% endif %} font-medium">
+                        {% if category == 'success' %}Mensaje enviado{% else %}Error de validación{% endif %}
+                    </p>
+                    <p class="text-xs text-slate-400 mt-0.5">{{ message }}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="ml-auto text-slate-500 hover:text-white text-xs">✕</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- ═══════════════════════════ MAIN CONTENT ═══════════════════════════ -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+    <footer class="border-t border-white/05 mt-24">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-lg neon-bg flex items-center justify-center text-dark-900 font-display font-800 text-sm">N</div>
+                        <span class="font-display font-700 text-lg">nexora<span class="neon-text">.</span></span>
+                    </div>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+                        Tecnología que transforma negocios. Consultoría especializada para empresas que buscan el siguiente nivel de innovación.
+                    </p>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="w-9 h-9 rounded-lg border border-white/08 flex items-center justify-center text-slate-500 hover:text-neon hover:border-neon transition-colors text-sm">in</a>
+                        <a href="#" class="w-9 h-9 rounded-lg border border-white/08 flex items-center justify-center text-slate-500 hover:text-neon hover:border-neon transition-colors text-sm">tw</a>
+                        <a href="#" class="w-9 h-9 rounded-lg border border-white/08 flex items-center justify-center text-slate-500 hover:text-neon hover:border-neon transition-colors text-sm">gh</a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-display font-600 text-sm text-white mb-4">Servicios</h4>
+                    <ul class="space-y-2.5">
+                        {% for s in ['Consultoría', 'Ciberseguridad', 'Cloud', 'Datos & IA', 'Desarrollo', 'Soporte'] %}
+                        <li><a href="{{ url_for('servicios') }}" class="text-sm text-slate-500 hover:text-white transition-colors">{{ s }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-600 text-sm text-white mb-4">Empresa</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="{{ url_for('index') }}" class="text-sm text-slate-500 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="{{ url_for('index') }}#equipo" class="text-sm text-slate-500 hover:text-white transition-colors">Equipo</a></li>
+                        <li><a href="{{ url_for('contacto') }}" class="text-sm text-slate-500 hover:text-white transition-colors">Contacto</a></li>
+                        <li><a href="#" class="text-sm text-slate-500 hover:text-white transition-colors">Política de privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/05 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-600">© {{ año_actual }} Nexora Services S.A. Todos los derechos reservados.</p>
+                <p class="text-xs text-slate-700 font-mono">Hecho con ♥ y mucho código</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(3,7,18,0.95)';
+                navbar.style.backdropFilter = 'blur(20px)';
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
+            } else {
+                navbar.style.background = 'rgba(3,7,18,0)';
+                navbar.style.backdropFilter = 'blur(0px)';
+                navbar.style.borderBottom = 'none';
+            }
+        });
+
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Auto-dismiss flash messages
+        setTimeout(() => {
+            document.querySelectorAll('.flash-msg').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(100%)';
+                el.style.transition = 'all 0.4s ease';
+                setTimeout(() => el.remove(), 400);
+            });
+        }, 5000);
+
+        // Intersection Observer para animaciones
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -60px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = `opacity 0.6s ease ${el.dataset.delay || '0s'}, transform 0.6s ease ${el.dataset.delay || '0s'}`;
+            observer.observe(el);
+        });
+    </script>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

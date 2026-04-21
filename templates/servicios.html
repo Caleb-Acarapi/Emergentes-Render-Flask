@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Servicios — Nexora Services{% endblock %}
+{% block description %}Consultoría tecnológica, ciberseguridad, cloud, datos e IA, desarrollo de software y soporte técnico especializado.{% endblock %}
+
+{% block content %}
+
+<!-- Hero servicios -->
+<section class="pt-40 pb-20 px-6 text-center relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/4 rounded-full blur-3xl"></div>
+    </div>
+    <!-- Grid -->
+    <div class="absolute inset-0 pointer-events-none opacity-10"
+         style="background-image: linear-gradient(rgba(0,255,178,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,178,0.04) 1px, transparent 1px); background-size: 60px 60px;">
+    </div>
+
+    <div class="max-w-3xl mx-auto relative z-10">
+        <span class="section-badge mb-6 inline-flex">
+            <span class="w-1.5 h-1.5 bg-neon rounded-full animate-pulse"></span>
+            Nuestras soluciones
+        </span>
+        <h1 class="font-display font-700 text-5xl md:text-6xl text-white mt-4 mb-6 leading-tight">
+            Todo lo que necesitas<br><span class="neon-text">en un solo lugar</span>
+        </h1>
+        <p class="text-slate-400 text-lg leading-relaxed">
+            Desde la estrategia hasta la implementación, nuestro portafolio de servicios cubre cada aspecto de tu transformación digital.
+        </p>
+    </div>
+</section>
+
+<!-- Grid de servicios completo -->
+<section class="py-12 px-6 pb-24">
+    <div class="max-w-7xl mx-auto">
+        <div class="space-y-5">
+            {% for servicio in servicios %}
+            <div class="card-glass rounded-2xl p-8 md:p-10 group" data-animate data-delay="{{ loop.index * 0.06 }}s">
+                <div class="md:flex md:items-start md:gap-10">
+                    <!-- Icono y número -->
+                    <div class="flex-shrink-0 mb-6 md:mb-0">
+                        <div class="w-16 h-16 rounded-2xl border border-white/08 flex items-center justify-center text-3xl group-hover:scale-110 group-hover:border-neon/30 transition-all">
+                            {{ servicio.icono }}
+                        </div>
+                    </div>
+
+                    <!-- Contenido -->
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="font-mono text-xs text-neon/40 tracking-widest">
+                                    {{ '%02d'|format(servicio.id) }}
+                                </span>
+                                <h2 class="font-display font-600 text-2xl text-white mt-1 mb-3">{{ servicio.titulo }}</h2>
+                            </div>
+                            <a href="{{ url_for('contacto') }}" 
+                               class="flex-shrink-0 btn-outline px-5 py-2.5 rounded-xl text-xs hidden md:inline-flex">
+                                Consultar →
+                            </a>
+                        </div>
+                        <p class="text-slate-400 text-base leading-relaxed mb-6 max-w-2xl">{{ servicio.descripcion }}</p>
+                        
+                        <!-- Características -->
+                        <div class="flex flex-wrap gap-3">
+                            {% for caract in servicio.caracteristicas %}
+                            <span class="px-4 py-1.5 rounded-full text-xs border border-white/06 text-slate-400 bg-white/2 hover:border-neon/20 hover:text-slate-300 transition-colors">
+                                {{ caract }}
+                            </span>
+                            {% endfor %}
+                        </div>
+
+                        <a href="{{ url_for('contacto') }}" 
+                           class="btn-outline px-5 py-2.5 rounded-xl text-xs mt-5 inline-flex md:hidden">
+                            Consultar →
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-16 text-center">
+            <p class="text-slate-500 text-sm mb-6">¿No encuentras lo que buscas? Hablemos de tus necesidades específicas.</p>
+            <a href="{{ url_for('contacto') }}" class="btn-primary px-8 py-4 rounded-xl text-base">
+                Contactar ahora →
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
